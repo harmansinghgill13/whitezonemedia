@@ -1,0 +1,198 @@
+/* ============================================================
+   WZ HEADER — homepage navbar, extracted for reuse.
+   Relies on the WZ custom properties (--wz-bg, --wz-ink, --wz-pad,
+   --wz-line, --wz-line-soft, --wz-muted, --wz-ease) which are declared
+   on the page root (.wz-home, .wcs, ...).
+   ============================================================ */
+
+.wz-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px var(--wz-pad);
+  background: color-mix(in srgb, var(--wz-bg) 84%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--wz-line-soft);
+  box-shadow: none;
+}
+
+.wz-wordmark {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.wz-wordmark-img {
+  display: block;
+  width: auto;
+  height: clamp(20px, 3.2vw, 20px);
+  object-fit: contain;
+}
+
+.wz-nav {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.wz-nav a {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wz-ink);
+  text-decoration: none;
+  opacity: 0.55;
+  transition: opacity 0.25s;
+}
+
+.wz-nav a:hover {
+  opacity: 1;
+}
+
+.wz-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wz-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wz-muted);
+  font-family: 'Inter', sans-serif;
+}
+
+.wz-availability-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wz-ink);
+  animation: wz-pulse 2.2s infinite;
+}
+
+@keyframes wz-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(10, 10, 10, 0.28);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(10, 10, 10, 0);
+  }
+}
+
+.wz-header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--wz-bg);
+  background: var(--wz-ink);
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: transform 0.3s var(--wz-ease), opacity 0.3s;
+}
+
+.wz-header-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.88;
+}
+
+.wz-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--wz-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.wz-menu-toggle span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: var(--wz-ink);
+  transition: transform 0.3s var(--wz-ease);
+}
+
+.wz-menu-toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.wz-menu-toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 820px) {
+  .wz-nav {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--wz-bg);
+    border-bottom: 1px solid var(--wz-line-soft);
+    padding: 0 var(--wz-pad);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s var(--wz-ease);
+  }
+
+  .wz-nav.is-open {
+    max-height: 320px;
+  }
+
+  .wz-nav a {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--wz-line-soft);
+    font-size: 15px;
+    opacity: 1;
+  }
+
+  .wz-nav a:last-child {
+    border-bottom: none;
+  }
+
+  .wz-menu-toggle {
+    display: flex;
+  }
+
+  .wz-availability {
+    display: none;
+  }
+
+  .wz-header-cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wz-availability-dot {
+    animation: none;
+  }
+}

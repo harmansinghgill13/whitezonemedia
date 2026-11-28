@@ -1,0 +1,480 @@
+/* ============================================================
+   WORK CASE STUDY — /work/:slug
+   WPP-style long-form case study on the WZ minimal white theme.
+   Same tokens as Home (ink on white, hairline rules, editorial type).
+   ============================================================ */
+
+.wcs {
+  /* re-declare the WZ tokens so this page is self-contained */
+  --wz-bg: #ffffff;
+  --wz-ink: #0a0a0a;
+  --wz-ink-soft: #2b2b2b;
+  --wz-muted: #71716c;
+  --wz-line: rgba(10, 10, 10, 0.12);
+  --wz-line-soft: rgba(10, 10, 10, 0.06);
+  --wz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wz-pad: clamp(20px, 6vw, 96px);
+  --wz-sect: clamp(56px, 7.5vw, 104px);
+
+  background: var(--wz-bg);
+  color: var(--wz-ink);
+  font-family: 'Inter', 'Poppins', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+.wcs ::selection {
+  background: var(--wz-ink);
+  color: var(--wz-bg);
+}
+
+.wcs-main {
+  padding: clamp(96px, 13svh, 150px) var(--wz-pad) var(--wz-sect);
+  max-width: 1200px;
+  /* without auto margins the whole column hugs the left edge and the right
+     side of the screen is left empty on wide displays */
+  margin-inline: auto;
+}
+
+/* ===== MASTHEAD ===== */
+.wcs-mast {
+  /* fills the main column so left edges line up with every block below */
+  width: 100%;
+}
+
+.wcs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wz-muted);
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.wcs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--wz-ink);
+  text-decoration: none;
+  transition: opacity 0.3s var(--wz-ease);
+}
+
+.wcs-back:hover {
+  opacity: 0.55;
+}
+
+.wcs-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--wz-muted);
+  flex-shrink: 0;
+}
+
+.wcs-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(44px, 10vw, 132px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  color: var(--wz-ink);
+}
+
+.wcs-headline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(20px, 2.8vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--wz-ink-soft);
+  max-width: 22ch;
+  margin-bottom: clamp(36px, 5vw, 56px);
+  text-align: left;
+}
+
+/* ===== META ROW (Client / Year / Sector) ===== */
+.wcs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 5vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid var(--wz-line);
+  margin: 0;
+}
+
+.wcs-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wcs-meta-item dt {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wz-muted);
+}
+
+.wcs-meta-item dd {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--wz-ink);
+}
+
+/* ===== HERO MEDIA ===== */
+/* block-level, so it already fills the column — no width/max-width here.
+   The <=640px rule below bleeds it out with negative margins, and an explicit
+   width would defeat that. */
+.wcs-hero-media {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f1f1ef;
+}
+
+.wcs-hero-media img {
+  width: 100%;
+  height: auto; /* natural ratio — square/portrait art shows uncropped */
+  display: block;
+}
+
+/* ===== STORY BLOCKS ===== */
+.wcs-story {
+  width: 100%;
+  margin: var(--wz-sect) 0 0;
+}
+
+/* heading left, description right — body column constrained
+   so it doesn't run wide on large PC screens */
+.wcs-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.wcs-block-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wz-ink);
+  margin: 0;
+  padding-top: 6px;
+  position: sticky;
+  top: 110px;
+}
+
+.wcs-block-body {
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.8;
+  color: var(--wz-ink-soft);
+  max-width: 100%;
+}
+
+/* Pull-quote — breaks wider than the text column */
+.wcs-quote {
+  margin: clamp(48px, 7vw, 80px) 0;
+  padding-left: clamp(20px, 3vw, 40px);
+  border-left: 2px solid var(--wz-ink);
+}
+
+.wcs-quote blockquote {
+  margin: 0;
+}
+
+.wcs-quote blockquote p {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 40px);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--wz-ink);
+  margin: 0;
+}
+
+.wcs-quote figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 24px;
+}
+
+.wcs-quote figcaption strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wz-ink);
+}
+
+.wcs-quote figcaption span {
+  font-size: 13px;
+  color: var(--wz-muted);
+}
+
+/* ===== RESULTS ===== */
+.wcs-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: var(--wz-sect);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--wz-line);
+  width: 100%;
+}
+
+.wcs-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wcs-result-num {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--wz-ink);
+  font-size: clamp(44px, 6.5vw, 92px);
+  line-height: 0.92;
+}
+
+.wcs-result-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wz-muted);
+}
+
+/* ===== CREDITS ===== */
+.wcs-credits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: var(--wz-sect);
+  padding: clamp(28px, 3.5vw, 40px) 0;
+  border-top: 1px solid var(--wz-line);
+  border-bottom: 1px solid var(--wz-line);
+  margin-bottom: var(--wz-sect);
+  width: 100%;
+}
+
+.wcs-credits > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wcs-credits dt {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wz-muted);
+}
+
+.wcs-credits dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--wz-ink);
+}
+
+/* ===== MORE WORK ===== */
+.wcs-more-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  width: 100%;
+}
+
+.wcs-more-head h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.wcs-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wz-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--wz-ink);
+  padding-bottom: 3px;
+  transition: gap 0.3s var(--wz-ease), opacity 0.3s var(--wz-ease);
+}
+
+.wcs-more-link:hover {
+  opacity: 0.6;
+  gap: 10px;
+}
+
+.wcs-more-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.8vw, 28px);
+  width: 100%;
+}
+
+.wcs-more-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wcs-more-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 3 / 4;
+  background: #f1f1ef;
+}
+
+.wcs-more-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+  transform: scale(1.001);
+  transition: transform 0.6s var(--wz-ease);
+}
+
+.wcs-more-card:hover .wcs-more-media img {
+  transform: scale(1.05);
+}
+
+.wcs-more-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.wcs-more-client {
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--wz-ink);
+  transition: opacity 0.3s var(--wz-ease);
+}
+
+.wcs-more-card:hover .wcs-more-client {
+  opacity: 0.6;
+}
+
+.wcs-more-tag {
+  /* auto margin rather than space-between, so a wrapped tag still lands right */
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wz-muted);
+  text-align: right;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .wcs-results {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .wcs-credits {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wcs-main {
+    padding-top: 88px;
+  }
+
+  .wcs-headline {
+    max-width: none;
+  }
+
+  /* story blocks stack: heading above its description */
+  .wcs-block {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .wcs-block-label {
+    padding-top: 0;
+    position: static;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--wz-line-soft);
+  }
+
+  .wcs-meta {
+    gap: 20px 32px;
+  }
+
+  .wcs-hero-media {
+    margin-left: calc(var(--wz-pad) * -1);
+    margin-right: calc(var(--wz-pad) * -1);
+    border-radius: 0;
+  }
+
+  .wcs-results {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .wcs-result {
+    flex-direction: column;
+  }
+
+  .wcs-credits {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wcs-more-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .wcs-more-cell:last-child {
+    display: none;
+    /* two cards is enough on a phone */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcs-more-media img {
+    transition: none;
+  }
+}

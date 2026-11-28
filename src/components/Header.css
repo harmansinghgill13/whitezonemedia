@@ -1,0 +1,324 @@
+/* ===== HEADER — Clean Glass Blur ===== */
+.header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  height: 88px;
+  padding: 0;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.header-glass {
+  width: 100%;
+  height: 100%;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.08);
+  padding: 16px 56px;
+  box-sizing: border-box;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateZ(0);
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-logo img {
+  width: 317px;
+  height: auto;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 5px;
+}
+
+.nav-link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05px;
+  color: #1E293B;
+  text-decoration: none;
+  transition: color 0.3s;
+  white-space: nowrap;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ec4899, #f97316);
+  border-radius: 3px;
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 0 8px rgba(236, 72, 153, 0.3);
+}
+
+.nav-link:hover {
+  color: #ec4899;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #ec4899;
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  width: 100%;
+  background: linear-gradient(90deg, #ec4899, #f97316);
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+}
+
+.contact-btn {
+  min-width: 176px;
+  height: 48px;
+  padding: 10px 20px;
+  background: linear-gradient(to right, #ec4899, #f97316);
+  border-radius: 100px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+}
+
+.contact-btn-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-arrow {
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-left: none;
+  border-bottom: none;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1024px) {
+  .header {
+    height: 80px;
+  }
+
+  .header-glass {
+    padding: 14px 32px;
+  }
+
+  .header-nav {
+    gap: 24px;
+  }
+
+  .nav-link {
+    font-size: 16px;
+  }
+
+  .header-logo img {
+    width: 240px;
+  }
+}
+
+.mobile-overlay {
+  display: none;
+}
+
+.mobile-contact-btn {
+  display: none;
+}
+
+/* StaggeredMenu - hidden on desktop */
+.mobile-staggered-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    min-height: 72px;
+  }
+
+  .header-glass {
+    padding: 14px 20px;
+  }
+
+  .header-logo img {
+    width: 180px;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  /* Show the StaggeredMenu on mobile */
+  .mobile-staggered-menu {
+    display: block;
+  }
+
+  /* Override z-index so StaggeredMenu toggle is above the site header */
+  .mobile-staggered-menu .staggered-menu-wrapper {
+    z-index: 150;
+  }
+
+  .mobile-staggered-menu .staggered-menu-wrapper.fixed-wrapper {
+    z-index: 150;
+  }
+
+  /* Hide the StaggeredMenu logo */
+  .mobile-staggered-menu .sm-logo {
+    display: none;
+  }
+
+  /* Hide the text label, show only the icon */
+  .mobile-staggered-menu .sm-toggle-textWrap {
+    display: none;
+  }
+
+  /* Position the toggle in top-right to match header */
+  .mobile-staggered-menu .staggered-menu-header {
+    padding: 14px 20px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  /* Hamburger icon sizing */
+  .mobile-staggered-menu .sm-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .mobile-staggered-menu .sm-icon {
+    position: relative;
+    width: 24px;
+    height: 18px;
+    flex: 0 0 24px;
+  }
+
+  /* Hide the default plus icon lines */
+  .mobile-staggered-menu .sm-icon-line {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 3px;
+    background: #1E293B;
+    border-radius: 3px;
+    transform: translateY(-50%);
+    transition: transform 0.35s ease, opacity 0.3s ease;
+  }
+
+  .mobile-staggered-menu .sm-icon-line-v {
+    display: none;
+  }
+
+  /* Add the third hamburger line via pseudo-element */
+  .mobile-staggered-menu .sm-icon::before,
+  .mobile-staggered-menu .sm-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #1E293B;
+    border-radius: 3px;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+  }
+
+  .mobile-staggered-menu .sm-icon::before {
+    top: 0;
+  }
+
+  .mobile-staggered-menu .sm-icon::after {
+    bottom: 0;
+  }
+
+  /* Animate to X when menu is open */
+  .mobile-staggered-menu .staggered-menu-wrapper[data-open] .sm-icon-line {
+    background: #1E293B;
+    opacity: 0;
+  }
+
+  .mobile-staggered-menu .staggered-menu-wrapper[data-open] .sm-icon::before {
+    background: #1E293B;
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-staggered-menu .staggered-menu-wrapper[data-open] .sm-icon::after {
+    background: #1E293B;
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: auto;
+    min-height: 64px;
+  }
+
+  .header-glass {
+    padding: 12px 16px;
+  }
+
+  .header-logo img {
+    width: 140px;
+  }
+
+  .mobile-staggered-menu .staggered-menu-header {
+    padding: 12px 16px;
+  }
+}

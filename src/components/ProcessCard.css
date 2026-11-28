@@ -1,0 +1,157 @@
+/* ============================================================
+   ProcessCard — compact face that widens left & right on hover
+   Theme: white card, pink→orange gradient accents, slate text
+
+   Expansion is horizontal (280px → 440px). The description sits
+   BELOW the headings in normal flow and reveals on hover; width,
+   height and opacity all animate on the same timing/easing so it
+   reads as one motion (no overlap, no lag).
+   ============================================================ */
+
+.process-card-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.process-card-expand {
+  position: relative;
+  width: 280px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(30, 41, 59, 0.08);
+  cursor: pointer;
+  z-index: 1;
+  overflow: hidden;
+  transition:
+    width 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    box-shadow 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.process-card-expand:hover,
+.process-card-expand:focus-visible {
+  width: 440px;
+  z-index: 10;
+  box-shadow: 0 24px 56px rgba(236, 72, 153, 0.22);
+}
+
+/* Gradient accent bar along the top edge */
+.process-card-accent-bar {
+  display: block;
+  height: 6px;
+  background: linear-gradient(to right, #ec4899, #f97316);
+  border-radius: 16px 16px 0 0;
+}
+
+/* Step number — gradient text on its own line above the title */
+.process-card-number {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #ec4899, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Expand affordance (+) in the top-right corner */
+.process-card-plus {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #ec4899;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.25);
+  z-index: 2;
+  transition:
+    transform 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.process-card-expand:hover .process-card-plus,
+.process-card-expand:focus-visible .process-card-plus {
+  transform: rotate(135deg);
+  background: linear-gradient(to right, #ec4899, #f97316);
+  color: #ffffff;
+}
+
+.process-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 22px 26px 26px;
+}
+
+.process-card-title {
+  margin-top: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 30px;
+}
+
+.process-card-divider {
+  display: block;
+  width: 32px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #ec4899, #f97316);
+}
+
+/* Description — normal flow below the headings (never overlaps).
+   Hidden while collapsed; reveals together with the width on hover. */
+.process-card-desc {
+  max-height: 0;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.65;
+  transition:
+    max-height 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    margin-top 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.process-card-expand:hover .process-card-desc,
+.process-card-expand:focus-visible .process-card-desc {
+  max-height: 140px;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+/* Mobile — stack full-width, keep description always readable
+   (touch devices have no reliable hover) */
+@media (max-width: 768px) {
+  .process-card-expand {
+    width: 100%;
+    cursor: default;
+  }
+
+  .process-card-expand:hover,
+  .process-card-expand:focus-visible {
+    width: 100%;
+    box-shadow: 0 6px 24px rgba(30, 41, 59, 0.08);
+  }
+
+  .process-card-desc {
+    max-height: none;
+    opacity: 1;
+    margin-top: 14px;
+  }
+}

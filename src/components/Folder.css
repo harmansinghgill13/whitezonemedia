@@ -1,0 +1,289 @@
+.folder {
+  --folder-color: #70a1ff;
+  --folder-back-color: #4785ff;
+  --paper-1: #e6e6e6;
+  --paper-2: #f2f2f2;
+  --paper-3: #ffffff;
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+}
+
+/* Hover = expand. Only on devices that support hover, so a stuck :hover
+   (iOS Safari after a tap) can never leave the folder half-open. */
+@media (hover: hover) {
+  .folder:not(.folder--click):hover {
+    transform: translateY(-8px);
+  }
+
+  .folder:not(.folder--click):hover .paper:nth-child(1) {
+    /* -85% (instead of -120%) keeps the left paper from overflowing the
+       section's left edge and getting clipped */
+    transform: translate(-85%, -70%) rotateZ(-15deg);
+  }
+
+  .folder:not(.folder--click):hover .paper:nth-child(2) {
+    transform: translate(10%, -70%) rotateZ(15deg);
+    height: 80%;
+  }
+
+  .folder:not(.folder--click):hover .paper:nth-child(3) {
+    transform: translate(-50%, -100%) rotateZ(5deg);
+    height: 80px;
+  }
+
+  .folder:not(.folder--click):hover .folder__front {
+    transform: skew(15deg) scaleY(0.6);
+  }
+
+  .folder:not(.folder--click):hover .right {
+    transform: skew(-15deg) scaleY(0.6);
+  }
+
+  .folder:not(.folder--click):hover .paper:nth-child(1):hover {
+    transform: translate(-85%, -70%) rotateZ(-15deg) scale(1.1);
+  }
+
+  .folder:not(.folder--click):hover .paper:nth-child(2):hover {
+    transform: translate(10%, -70%) rotateZ(15deg) scale(1.1);
+  }
+
+  .folder:not(.folder--click):hover .paper:nth-child(3):hover {
+    transform: translate(-50%, -100%) rotateZ(5deg) scale(1.1);
+  }
+
+  .folder.open .paper:nth-child(1):hover {
+    transform: translate(-85%, -70%) rotateZ(-15deg) scale(1.1);
+  }
+
+  .folder.open .paper:nth-child(2):hover {
+    transform: translate(10%, -70%) rotateZ(15deg) scale(1.1);
+  }
+
+  .folder.open .paper:nth-child(3):hover {
+    transform: translate(-50%, -100%) rotateZ(5deg) scale(1.1);
+  }
+}
+
+/* Tap (touch) toggles the same expanded state */
+.folder.open {
+  transform: translateY(-8px);
+}
+
+.folder.open .paper:nth-child(1) {
+  transform: translate(-85%, -70%) rotateZ(-15deg);
+}
+
+.folder.open .paper:nth-child(2) {
+  transform: translate(10%, -70%) rotateZ(15deg);
+  height: 80%;
+}
+
+.folder.open .paper:nth-child(3) {
+  transform: translate(-50%, -100%) rotateZ(5deg);
+  height: 80%;
+}
+
+.folder.open .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder.open .right {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+.folder__back {
+  position: relative;
+  width: 100px;
+  height: 80px;
+  background: var(--folder-back-color);
+  border-radius: 0px 10px 10px 10px;
+}
+
+.folder__back::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 98%;
+  left: 0;
+  content: '';
+  width: 30px;
+  height: 10px;
+  background: var(--folder-back-color);
+  border-radius: 5px 5px 0 0;
+}
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%, 10%);
+  width: 70%;
+  height: 80%;
+  background: var(--paper-1);
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+}
+
+.paper:nth-child(2) {
+  background: var(--paper-2);
+  width: 80%;
+  height: 70%;
+}
+
+.paper:nth-child(3) {
+  background: var(--paper-3);
+  width: 90%;
+  height: 60%;
+}
+
+.folder__front {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: var(--folder-color);
+  border-radius: 5px 10px 10px 10px;
+  transform-origin: bottom;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Idle state — a closed folder with all three photos peeking out of the top
+   at roughly 40% visibility, fanned like a hand of cards. Hover (or tap on
+   touch) opens the lid and fans all three out to full view. */
+.folder .paper:nth-child(1) { /* why choose (2) — 644x544 */
+  width: 80px;
+  height: 68px;
+  transform: translate(-75%, -45%) rotateZ(-9deg);
+}
+
+.folder .paper:nth-child(2) { /* mission-img 1 — 534x443 */
+  width: 80px;
+  height: 66px;
+  transform: translate(-20%, -45%) rotateZ(9deg);
+}
+
+.folder .paper:nth-child(3) { /* about — 400x400 */
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -34%) rotateZ(0deg);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 14px 30px rgba(236, 72, 153, 0.25),
+    0 6px 16px rgba(31, 38, 135, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+.folder.open .paper:nth-child(3) {
+  height: 80px;
+  transform: translate(-50%, -100%) rotateZ(5deg);
+}
+
+/* Image used as folder paper content */
+.folder-paper-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.folder:focus-visible {
+  outline: 2px solid var(--folder-color);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* ===== Glass effect =====
+   Frosted, translucent panels with a white edge highlight so the folder
+   reads as glass. The soft pink-orange glow behind the folder
+   (.about-folder-wrap::before in Home.css) gives the backdrop blur
+   something colourful to refract. */
+
+.folder__front {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: color-mix(in srgb, var(--folder-color) 52%, transparent);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.6) brightness(1.12);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6) brightness(1.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 8px 0 rgba(236, 72, 153, 0.12),
+    0 12px 26px rgba(236, 72, 153, 0.22),
+    0 4px 12px rgba(31, 38, 135, 0.08);
+}
+
+.folder__back {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: color-mix(in srgb, var(--folder-back-color) 55%, transparent);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.5) brightness(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5) brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px rgba(236, 72, 153, 0.16),
+    0 4px 12px rgba(31, 38, 135, 0.08);
+}
+
+.folder__back::after {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: color-mix(in srgb, var(--folder-back-color) 60%, transparent);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 55%);
+}
+
+/* Blank papers — frosted white glass */
+.folder .paper:nth-child(1),
+.folder .paper:nth-child(2) {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+  backdrop-filter: blur(6px) saturate(1.15);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  box-shadow: 0 8px 20px rgba(31, 38, 135, 0.1);
+}
+
+/* ===== Mobile & touch optimizations ===== */
+
+/* Hover interactions are gated behind @media (hover: hover) above, so
+   touch devices never match them and a stuck :hover can't break the
+   folder. On touch, tapping the folder toggles the .folder.open state. */
+
+/* Small screens — cheaper glass (less backdrop blur) for mobile GPUs */
+@media (max-width: 480px) {
+  .folder__front,
+  .folder__back {
+    backdrop-filter: blur(8px) saturate(1.4) brightness(1.08);
+    -webkit-backdrop-filter: blur(8px) saturate(1.4) brightness(1.08);
+  }
+
+  .folder .paper:nth-child(1),
+  .folder .paper:nth-child(2) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+/* Respect users who prefer reduced motion: instant open/close, no lifts */
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .folder__front,
+  .folder .paper {
+    transition: none;
+  }
+
+  .folder:not(.folder--click):hover,
+  .folder.open {
+    transform: none;
+  }
+}
